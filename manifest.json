@@ -1,0 +1,36 @@
+{
+  "name": "Lufinn — Nguyễn Hoàng Tùng",
+  "short_name": "Lufinn",
+  "description": "Portfolio của Nguyễn Hoàng Tùng (Lufinn) — Sinh viên CNTT PTIT Hà Nội định hướng AI Engineer & Software Developer.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#09080c",
+  "theme_color": "#09080c",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "assets/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/pwa/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/pwa/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/pwa/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
