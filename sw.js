@@ -1,5 +1,5 @@
 // Lufinn Portfolio Service Worker — Offline Ready & Background Refresh
-const CACHE_NAME = 'lufinn-portfolio-v14';
+const CACHE_NAME = 'lufinn-portfolio-v15';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',

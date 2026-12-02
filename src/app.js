@@ -51,7 +51,7 @@
       btn_live_demo: 'Live Demo',
       btn_source_code: 'Source Code',
       btn_discuss_research: 'Trao đổi về nghiên cứu',
-      btn_detail_download_tp: 'Chi tiết & Tải v1.8.0',
+      btn_detail_download_tp: 'Chi tiết & Tải v1.8.5',
       btn_view_detail: 'Xem chi tiết kiến trúc',
       btn_download_game: 'Tải game (itch.io)',
       btn_website: 'Website',
@@ -66,7 +66,7 @@
       p_neorag_desc: 'RAG hỏi đáp tiếng Việt về cộng đồng S2B trên 118 tài liệu gốc, dùng Query Rewriting, Hybrid Retrieval (bge-m3 + BM25) và FastAPI + SSE.',
 
       p_tp_cat: 'Phần mềm Desktop · Mã nguồn mở',
-      p_tp_desc: 'Truyền file và thư mục nội bộ 100 MB/s – 1 GB/s không đám mây, tự nối lại khi rớt mạng, đồng bộ clipboard và chế độ QR điện thoại.',
+      p_tp_desc: 'Truyền file và thư mục nội bộ 100 MB/s – 1 GB/s không đám mây, tự nối lại khi rớt mạng, nhắn tin trực tiếp, bong bóng thả tệp nổi và Web LAN Hub (QR/PIN) cho điện thoại.',
 
       p_gnivol_cat: 'Game · Java Core · CLB ProPTIT',
       p_gnivol_desc: 'Visual Novel kinh dị 100% Java + LibGDX/OpenGL cho Contest Java Core CLB ProPTIT, vận hành nhóm theo Scrumban và Linear.',
@@ -113,15 +113,15 @@
       form_copy_msg: 'Sao chép nội dung',
 
       btn_back_portfolio: 'Quay lại Portfolio',
-      detail_tp_status: 'Chính thức · v1.8.0',
-      dt_tp_lede: 'Chuyển file và thư mục dung lượng lớn, đồng bộ khay nhớ tạm hai chiều giữa các máy tính cùng mạng nội bộ, kèm chế độ khách qua mã QR cho điện thoại.',
-      dl_tp_auto: 'Tải ZCL Teleport v1.8.0',
+      detail_tp_status: 'Chính thức · v1.8.5',
+      dt_tp_lede: 'Chuyển file và thư mục dung lượng lớn, nhắn tin trực tiếp nhiều dòng và đồng bộ khay nhớ tạm giữa các máy tính cùng mạng nội bộ, kèm Web LAN Hub (PWA) vào bằng QR hoặc mã PIN 6 số cho điện thoại và trình duyệt.',
+      dl_tp_auto: 'Tải ZCL Teleport v1.8.5',
       dt_tp_dl_heading: 'Tải ZCL Teleport theo hệ điều hành',
       dt_tp_dl_note: 'Bản Windows được kiểm thử thường xuyên trên máy thật. Bản macOS (.dmg) và Linux (.AppImage) được đóng gói tự động qua GitHub Actions.',
       os_tag_tested: 'Kiểm thử máy thật',
       os_tag_ci: 'CI Build',
-      dl_btn_win_exe: 'Tải bộ cài (.exe · 25.4 MB)',
-      dl_btn_win_zip: 'Bản chạy ngay (.zip · 33.5 MB)',
+      dl_btn_win_exe: 'Tải bộ cài (.exe · 25.5 MB)',
+      dl_btn_win_zip: 'Bản chạy ngay (.zip · 33.7 MB)',
       dl_btn_win_cli: 'Bản dòng lệnh CLI (.zip · 14.9 MB)',
       dl_btn_mac_dmg: 'Tải ảnh đĩa (.dmg · 41.1 MB)',
       dl_btn_linux_appimage: 'Tải AppImage (72.7 MB)',
@@ -133,10 +133,10 @@
       dt_tp_f1_desc: 'Khi đang gửi tệp hàng chục GB mà rớt Wi-Fi hoặc tắt máy đột ngột, bật lại ứng dụng sẽ tự gửi tiếp đúng đoạn còn thiếu.',
       dt_tp_f2_title: 'Chỉ truyền phần thay đổi',
       dt_tp_f2_desc: 'Tự nhận diện và chỉ truyền những khối dữ liệu thực sự thay đổi khi cập nhật lại tệp dung lượng lớn.',
-      dt_tp_f3_title: 'Thư mục tự đẩy & Phân loại',
-      dt_tp_f3_desc: 'Thả tệp vào thư mục theo dõi để tự động gửi sang máy đích và phân loại tệp nhận theo loại hoặc người gửi.',
-      dt_tp_f4_title: 'Khay nhớ tạm & Chế độ QR',
-      dt_tp_f4_desc: 'Đồng bộ văn bản/ảnh giữa các máy tính và mở mã QR chia sẻ nhanh với điện thoại không cần cài ứng dụng.',
+      dt_tp_f3_title: 'Bong bóng thả tệp & Thư mục tự đẩy',
+      dt_tp_f3_desc: 'Ghim bong bóng nổi theo từng thiết bị để kéo-thả gửi tức thì, kết hợp thư mục tự đẩy và tự phân loại tệp nhận.',
+      dt_tp_f4_title: 'Nhắn tin trực tiếp & Web LAN Hub (PWA)',
+      dt_tp_f4_desc: 'Nhắn tin nhiều dòng, đồng bộ clipboard giữa các máy tính và mở Web LAN Hub (QR/PIN 6 số) cho điện thoại và trình duyệt gửi trực tiếp cho nhau không cần cài app.',
 
       dt_rm_lede: 'Ứng dụng điều khiển máy tính từ xa qua mạng Wi-Fi/LAN trong phòng, mục tiêu đạt khung hình 60 FPS mượt mà, độ trễ thấp và có nút dừng khẩn cấp.',
       dt_rm_wip_note: 'Đang trong giai đoạn phát triển — sẽ mở tải khi hoàn thiện',
@@ -224,7 +224,7 @@
       btn_live_demo: 'Live Demo',
       btn_source_code: 'Source Code',
       btn_discuss_research: 'Discuss this Research',
-      btn_detail_download_tp: 'Details & Download v1.8.0',
+      btn_detail_download_tp: 'Details & Download v1.8.5',
       btn_view_detail: 'Inspect Architecture',
       btn_download_game: 'Download (itch.io)',
       btn_website: 'Website',
@@ -239,7 +239,7 @@
       p_neorag_desc: 'Vietnamese S2B Q&A over 118 official docs using Query Rewriting, Hybrid Retrieval (bge-m3 + BM25), and FastAPI + SSE.',
 
       p_tp_cat: 'Desktop Software · Open Source',
-      p_tp_desc: 'Cloud-free local file transfer at 100 MB/s – 1 GB/s with crash-safe resume, clipboard sync, and mobile QR mode.',
+      p_tp_desc: 'Cloud-free local file transfer at 100 MB/s – 1 GB/s with crash-safe resume, direct chat, floating drop bubble, and Web LAN Hub (QR/PIN) for browsers and phones.',
 
       p_gnivol_cat: 'Game · Java Core · ProPTIT Club',
       p_gnivol_desc: 'Horror Visual Novel built 100% in Java + LibGDX/OpenGL for ProPTIT Java Core Contest, managed via Scrumban and Linear.',
@@ -286,15 +286,15 @@
       form_copy_msg: 'Copy Message',
 
       btn_back_portfolio: 'Back to Portfolio',
-      detail_tp_status: 'Official · v1.8.0',
-      dt_tp_lede: 'Transfer large files and folders, sync clipboards bidirectionally across computers on the same local network, plus phone QR guest mode.',
-      dl_tp_auto: 'Download ZCL Teleport v1.8.0',
+      detail_tp_status: 'Official · v1.8.5',
+      dt_tp_lede: 'Transfer large files and folders, exchange multiline direct messages, and sync clipboards across local computers, plus a browser Web LAN Hub (PWA) accessible via QR code or 6-digit PIN.',
+      dl_tp_auto: 'Download ZCL Teleport v1.8.5',
       dt_tp_dl_heading: 'Download ZCL Teleport by platform',
       dt_tp_dl_note: 'Windows builds are regularly tested on physical hardware. macOS (.dmg) and Linux (.AppImage) packages are built via GitHub Actions.',
       os_tag_tested: 'Hardware Tested',
       os_tag_ci: 'CI Build',
-      dl_btn_win_exe: 'Download Installer (.exe · 25.4 MB)',
-      dl_btn_win_zip: 'Portable Package (.zip · 33.5 MB)',
+      dl_btn_win_exe: 'Download Installer (.exe · 25.5 MB)',
+      dl_btn_win_zip: 'Portable Package (.zip · 33.7 MB)',
       dl_btn_win_cli: 'CLI Package (.zip · 14.9 MB)',
       dl_btn_mac_dmg: 'Download Disk Image (.dmg · 41.1 MB)',
       dl_btn_linux_appimage: 'Download AppImage (72.7 MB)',
@@ -306,10 +306,10 @@
       dt_tp_f1_desc: 'If Wi-Fi drops or a machine restarts mid-transfer on multi-GB files, reopening resumes right where it stopped.',
       dt_tp_f2_title: 'Delta-only transfers',
       dt_tp_f2_desc: 'Detects changed blocks when updating large files and transmits only the modified portions.',
-      dt_tp_f3_title: 'Watch folders & Auto-sorting',
-      dt_tp_f3_desc: 'Drop files into watched folders for automatic pushing and organize incoming files by type or sender.',
-      dt_tp_f4_title: 'Clipboard sync & QR mode',
-      dt_tp_f4_desc: 'Share text/images across PCs instantly and spin up a QR link for phones without installing an app.',
+      dt_tp_f3_title: 'Floating drop bubble & Watch folders',
+      dt_tp_f3_desc: 'Pin an always-on-top drop bubble per device for instant drag-and-drop sending, alongside watched folders and auto-sorting.',
+      dt_tp_f4_title: 'Direct chat & Web LAN Hub (PWA)',
+      dt_tp_f4_desc: 'Exchange multiline messages and clipboards across PCs, and host a QR/6-digit PIN Web LAN Hub so browsers and phones transfer directly without installing an app.',
 
       dt_rm_lede: 'Local Wi-Fi/LAN remote desktop application targeting smooth 60 FPS streaming, low-latency input, and one-click emergency disconnect.',
       dt_rm_wip_note: 'Currently in development — downloads will open once ready',
@@ -377,39 +377,39 @@
     teleport: {
       name: 'ZCL Teleport',
       repo: 'Nha-Cong-Dong/zero-cloud-lan-teleport',
-      version: 'v1.8.0',
+      version: 'v1.8.5',
       isLive: true,
       releaseUrl: 'https://github.com/Nha-Cong-Dong/zero-cloud-lan-teleport/releases/latest',
       files: {
         exe: {
-          name: 'teleport-setup-1.8.0-x64.exe',
-          size: '25.4 MB',
+          name: 'teleport-setup-1.8.5-x64.exe',
+          size: '25.5 MB',
           osLabel: 'Windows 10/11',
-          url: 'https://github.com/Nha-Cong-Dong/zero-cloud-lan-teleport/releases/download/v1.8.0/teleport-setup-1.8.0-x64.exe'
+          url: 'https://github.com/Nha-Cong-Dong/zero-cloud-lan-teleport/releases/download/v1.8.5/teleport-setup-1.8.5-x64.exe'
         },
         zip: {
-          name: 'teleport-gui-1.8.0-windows-x64.zip',
-          size: '33.5 MB',
+          name: 'teleport-gui-1.8.5-windows-x64.zip',
+          size: '33.7 MB',
           osLabel: 'Windows 10/11 (Portable)',
-          url: 'https://github.com/Nha-Cong-Dong/zero-cloud-lan-teleport/releases/download/v1.8.0/teleport-gui-1.8.0-windows-x64.zip'
+          url: 'https://github.com/Nha-Cong-Dong/zero-cloud-lan-teleport/releases/download/v1.8.5/teleport-gui-1.8.5-windows-x64.zip'
         },
         cli: {
-          name: 'teleport-cli-1.8.0-windows-x64.zip',
+          name: 'teleport-cli-1.8.5-windows-x64.zip',
           size: '14.9 MB',
           osLabel: 'Windows CLI',
-          url: 'https://github.com/Nha-Cong-Dong/zero-cloud-lan-teleport/releases/download/v1.8.0/teleport-cli-1.8.0-windows-x64.zip'
+          url: 'https://github.com/Nha-Cong-Dong/zero-cloud-lan-teleport/releases/download/v1.8.5/teleport-cli-1.8.5-windows-x64.zip'
         },
         dmg: {
-          name: 'Teleport-1.8.0-macOS.dmg',
+          name: 'Teleport-1.8.5-macOS.dmg',
           size: '41.1 MB',
           osLabel: 'macOS',
-          url: 'https://github.com/Nha-Cong-Dong/zero-cloud-lan-teleport/releases/download/v1.8.0/Teleport-1.8.0-macOS.dmg'
+          url: 'https://github.com/Nha-Cong-Dong/zero-cloud-lan-teleport/releases/download/v1.8.5/Teleport-1.8.5-macOS.dmg'
         },
         appimage: {
-          name: 'Teleport-1.8.0-x86_64.AppImage',
+          name: 'Teleport-1.8.5-x86_64.AppImage',
           size: '72.7 MB',
           osLabel: 'Linux (x86_64)',
-          url: 'https://github.com/Nha-Cong-Dong/zero-cloud-lan-teleport/releases/download/v1.8.0/Teleport-1.8.0-x86_64.AppImage'
+          url: 'https://github.com/Nha-Cong-Dong/zero-cloud-lan-teleport/releases/download/v1.8.5/Teleport-1.8.5-x86_64.AppImage'
         }
       }
     },
@@ -779,6 +779,10 @@
     const cardVer = document.getElementById('cardTpVersion');
     if (cardVer) cardVer.textContent = tp.version;
 
+    document.querySelectorAll('[data-i18n="btn_detail_download_tp"]').forEach((el) => {
+      el.textContent = isVi ? `Chi tiết & Tải ${tp.version}` : `Details & Download ${tp.version}`;
+    });
+
     const statusPill = document.getElementById('detailTpStatusPill');
     if (statusPill) statusPill.textContent = isVi ? `Chính thức · ${tp.version}` : `Official · ${tp.version}`;
 
@@ -797,6 +801,19 @@
     if (winMeta) winMeta.textContent = `${tp.version} · 64-bit`;
     if (macMeta) macMeta.textContent = `${tp.version} · .dmg`;
     if (linuxMeta) linuxMeta.textContent = `${tp.version} · AppImage`;
+
+    const sizeLabels = [
+      ['dl_btn_win_exe', tp.files.exe && tp.files.exe.size, (s) => `Tải bộ cài (.exe · ${s})`, (s) => `Download Installer (.exe · ${s})`],
+      ['dl_btn_win_zip', tp.files.zip && tp.files.zip.size, (s) => `Bản chạy ngay (.zip · ${s})`, (s) => `Portable Package (.zip · ${s})`],
+      ['dl_btn_win_cli', tp.files.cli && tp.files.cli.size, (s) => `Bản dòng lệnh CLI (.zip · ${s})`, (s) => `CLI Package (.zip · ${s})`],
+      ['dl_btn_mac_dmg', tp.files.dmg && tp.files.dmg.size, (s) => `Tải ảnh đĩa (.dmg · ${s})`, (s) => `Download Disk Image (.dmg · ${s})`],
+      ['dl_btn_linux_appimage', tp.files.appimage && tp.files.appimage.size, (s) => `Tải AppImage (${s})`, (s) => `Download AppImage (${s})`]
+    ];
+    sizeLabels.forEach(([key, size, viFmt, enFmt]) => {
+      if (!size) return;
+      const el = document.querySelector(`[data-i18n="${key}"]`);
+      if (el) el.textContent = isVi ? viFmt(size) : enFmt(size);
+    });
   }
 
   async function syncReleasesFromGitHub() {
