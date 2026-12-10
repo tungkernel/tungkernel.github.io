@@ -1,0 +1,19 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Python & Test caches
+__pycache__/
+*.pyc
+.pytest_cache/
+.hypothesis/
+
+# Local AI / Agent workspace config & test suite
+.agents/
+.gemini/
+.taste-skill/
+GEMINI.md
+tests/
