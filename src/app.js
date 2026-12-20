@@ -426,6 +426,9 @@
   let currentLang = 'vi';
   let currentDownloadTarget = { app: 'teleport', format: 'exe' };
   let lastFormattedContactMessage = '';
+  let heroRoleTimer = null;
+  const prefersReducedMotion = () =>
+    Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   // ----------------------------------------------------------------
   // 2. TOAST & CLIPBOARD UTILITIES
@@ -500,6 +503,7 @@
 
     updateScreenshotsForLanguage(currentLang);
     refreshTeleportVersionUI();
+    restartHeroTypewriters();
   }
 
   // ----------------------------------------------------------------
@@ -644,28 +648,272 @@
       sections.forEach((sec) => observer.observe(sec));
     }
 
-    // Reveal animations
-    const reveals = document.querySelectorAll('.reveal');
-    if ('IntersectionObserver' in window && reveals.length) {
-      const revObs = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              revObs.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.08 }
-      );
-      reveals.forEach((el) => revObs.observe(el));
-    } else {
-      reveals.forEach((el) => el.classList.add('is-visible'));
-    }
+    // Bidirectional reveal animations (triggers when scrolling down AND up)
+    initBidirectionalReveal();
 
     window.addEventListener('hashchange', () => handleHashRoute(window.location.hash));
     if (window.location.hash) {
       handleHashRoute(window.location.hash);
+    }
+  }
+
+  // ----------------------------------------------------------------
+  // 4B. PAGE OPENING INTRO, SCROLL PROGRESS, BIDIRECTIONAL REVEAL & TYPEWRITER
+  // ----------------------------------------------------------------
+  function initPageIntro() {
+    const intro = document.getElementById('pageIntro');
+    if (prefersReducedMotion()) {
+      document.body.classList.add('site-loaded');
+      if (intro) intro.remove();
+      return;
+    }
+
+    const revealSite = () => {
+      if (document.body.classList.contains('site-loaded')) return;
+      document.body.classList.add('site-loaded');
+      if (intro) {
+        setTimeout(() => {
+          intro.style.display = 'none';
+        }, 1350);
+      }
+    };
+
+    setTimeout(revealSite, 1150);
+    window.addEventListener('load', () => setTimeout(revealSite, 550), { once: true });
+  }
+
+  function initSelectionClearOnOutsideClick() {
+    const selectableSelector =
+      'input, textarea, [contenteditable="true"], .channel-val, .modal-file-box, .os-tip code, .form-status';
+    document.addEventListener('pointerdown', (e) => {
+      if (e.target && e.target.closest && e.target.closest(selectableSelector)) return;
+      const sel = window.getSelection ? window.getSelection() : null;
+      if (sel && sel.rangeCount > 0 && !sel.isCollapsed) {
+        sel.removeAllRanges();
+      }
+    });
+  }
+
+  function initScrollProgress() {
+    const bar = document.getElementById('scrollProgress');
+    const header = document.getElementById('siteHeader');
+    if (!bar && !header) return;
+    let ticking = false;
+
+    function updateProgress() {
+      ticking = false;
+      const docEl = document.documentElement;
+      const scrollTop = window.scrollY || docEl.scrollTop || 0;
+      if (bar) {
+        const maxScroll = Math.max(1, docEl.scrollHeight - window.innerHeight);
+        const ratio = Math.min(1, Math.max(0, scrollTop / maxScroll));
+        bar.style.transform = `scaleX(${ratio})`;
+      }
+      if (header) {
+        header.classList.toggle('is-scrolled', scrollTop > 24);
+      }
+    }
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateProgress);
+        }
+      },
+      { passive: true }
+    );
+    window.addEventListener('resize', updateProgress, { passive: true });
+    updateProgress();
+  }
+
+  function tokenizeHtmlForTyping(html) {
+    const tokens = [];
+    let i = 0;
+    while (i < html.length) {
+      if (html[i] === '<') {
+        const closeIdx = html.indexOf('>', i);
+        if (closeIdx !== -1) {
+          tokens.push({ isTag: true, value: html.slice(i, closeIdx + 1) });
+          i = closeIdx + 1;
+          continue;
+        }
+      }
+      if (html[i] === '&') {
+        const semiIdx = html.indexOf(';', i);
+        if (semiIdx !== -1 && semiIdx - i <= 10) {
+          tokens.push({ isTag: false, value: html.slice(i, semiIdx + 1) });
+          i = semiIdx + 1;
+          continue;
+        }
+      }
+      tokens.push({ isTag: false, value: html[i] });
+      i += 1;
+    }
+    return tokens;
+  }
+
+  function runOneShotTypewriter(el, rawHtml, speed = 32) {
+    if (!el) return;
+    if (el._typeTimer) {
+      clearTimeout(el._typeTimer);
+      el._typeTimer = null;
+    }
+    if (prefersReducedMotion()) {
+      el.innerHTML = rawHtml;
+      el.classList.remove('is-typing');
+      return;
+    }
+
+    // Reserve current rendered height to prevent vertical layout shift while typing
+    el.innerHTML = rawHtml;
+    const lockedHeight = el.offsetHeight;
+    if (lockedHeight > 0) {
+      el.style.minHeight = `${lockedHeight}px`;
+    }
+
+    const tokens = tokenizeHtmlForTyping(rawHtml);
+    el.classList.add('is-typing');
+    el.innerHTML = '';
+
+    let idx = 0;
+    let output = '';
+
+    function step() {
+      while (idx < tokens.length && tokens[idx].isTag) {
+        output += tokens[idx].value;
+        idx += 1;
+      }
+      if (idx < tokens.length) {
+        output += tokens[idx].value;
+        idx += 1;
+      }
+      while (idx < tokens.length && tokens[idx].isTag) {
+        output += tokens[idx].value;
+        idx += 1;
+      }
+
+      el.innerHTML = output;
+
+      if (idx < tokens.length) {
+        el._typeTimer = setTimeout(step, speed);
+      } else {
+        el._typeTimer = setTimeout(() => {
+          el.classList.remove('is-typing');
+          el.style.minHeight = '';
+          el._typeTimer = null;
+        }, 380);
+      }
+    }
+
+    el._typeTimer = setTimeout(step, 100);
+  }
+
+  function startHeroRoleTypewriter(startDelay = 720) {
+    const el = document.getElementById('heroRoleType');
+    if (!el) return;
+    if (heroRoleTimer) {
+      clearTimeout(heroRoleTimer);
+      heroRoleTimer = null;
+    }
+
+    const text = (i18n[currentLang] && i18n[currentLang].hero_role) || el.textContent || '';
+    if (prefersReducedMotion()) {
+      el.textContent = text;
+      return;
+    }
+
+    el.textContent = '';
+    let idx = 0;
+
+    function step() {
+      idx += 1;
+      el.textContent = text.slice(0, idx);
+      if (idx < text.length) {
+        heroRoleTimer = setTimeout(step, 42);
+      } else {
+        heroRoleTimer = null;
+      }
+    }
+
+    heroRoleTimer = setTimeout(step, startDelay);
+  }
+
+  function restartHeroTypewriters(startDelay) {
+    const isLoaded = document.body.classList.contains('site-loaded');
+    const roleDelay = typeof startDelay === 'number' ? startDelay : isLoaded ? 220 : 1050;
+    startHeroRoleTypewriter(roleDelay);
+  }
+
+  function initBidirectionalReveal() {
+    const reveals = document.querySelectorAll('.reveal');
+    if (!reveals.length) return;
+
+    document.querySelectorAll('.type-on-reveal').forEach((el) => {
+      if (!el.dataset.origHtml) {
+        el.dataset.origHtml = el.innerHTML.trim();
+      }
+    });
+
+    if (!('IntersectionObserver' in window) || prefersReducedMotion()) {
+      reveals.forEach((el) => el.classList.add('is-visible'));
+      return;
+    }
+
+    const revObs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const el = entry.target;
+          if (entry.isIntersecting) {
+            el.classList.remove('reveal-from-top');
+            el.classList.add('is-visible');
+
+            const typeTargets = el.matches('.type-on-reveal')
+              ? [el]
+              : Array.from(el.querySelectorAll('.type-on-reveal'));
+            typeTargets.forEach((target) => {
+              const key = target.getAttribute('data-i18n');
+              const speed = Number(target.getAttribute('data-type-speed')) || 32;
+              const targetHtml =
+                (key && i18n[currentLang] && i18n[currentLang][key]) ||
+                target.dataset.origHtml ||
+                target.innerHTML;
+              runOneShotTypewriter(target, targetHtml, speed);
+            });
+          } else {
+            el.classList.remove('is-visible');
+            if (entry.boundingClientRect.top < 0) {
+              el.classList.add('reveal-from-top');
+            } else {
+              el.classList.remove('reveal-from-top');
+            }
+          }
+        });
+      },
+      { threshold: 0.06, rootMargin: '0px 0px -24px 0px' }
+    );
+
+    reveals.forEach((el) => revObs.observe(el));
+
+    // Re-type hero role softly when user scrolls back up to Hero
+    const heroSection = document.getElementById('home');
+    if (heroSection) {
+      let heroWasLeft = false;
+      const heroObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) {
+              heroWasLeft = true;
+            } else if (heroWasLeft) {
+              heroWasLeft = false;
+              startHeroRoleTypewriter(200);
+            }
+          });
+        },
+        { threshold: 0.15 }
+      );
+      heroObs.observe(heroSection);
     }
   }
 
@@ -678,16 +926,56 @@
     const track = document.getElementById('featuredTrack');
     if (!buttons.length || !cards.length) return;
 
+    let filterTimer = null;
+
     buttons.forEach((btn) => {
       btn.addEventListener('click', () => {
         const filter = btn.getAttribute('data-filter');
         buttons.forEach((b) => b.classList.toggle('active', b === btn));
+
+        if (filterTimer) {
+          clearTimeout(filterTimer);
+          filterTimer = null;
+        }
+
+        const applyFilter = () => {
+          let visibleIndex = 0;
+          cards.forEach((card) => {
+            const cat = card.getAttribute('data-category');
+            const visible = filter === 'all' || cat === filter;
+            card.classList.remove('card-leaving', 'card-entering');
+            card.classList.toggle('hidden-by-filter', !visible);
+            if (visible) {
+              card.classList.add('is-visible');
+              card.style.setProperty('--enter-stagger', `${visibleIndex * 130}ms`);
+              void card.offsetWidth;
+              card.classList.add('card-entering');
+              visibleIndex += 1;
+            }
+          });
+          if (track) track.scrollTo({ left: 0, behavior: 'smooth' });
+        };
+
+        if (prefersReducedMotion()) {
+          applyFilter();
+          return;
+        }
+
+        // Smooth leave animation for currently visible cards before switching
+        let hasLeaving = false;
         cards.forEach((card) => {
-          const cat = card.getAttribute('data-category');
-          const visible = filter === 'all' || cat === filter;
-          card.classList.toggle('hidden-by-filter', !visible);
+          if (!card.classList.contains('hidden-by-filter')) {
+            card.classList.remove('card-entering');
+            card.classList.add('card-leaving');
+            hasLeaving = true;
+          }
         });
-        if (track) track.scrollLeft = 0;
+
+        if (hasLeaving) {
+          filterTimer = setTimeout(applyFilter, 440);
+        } else {
+          applyFilter();
+        }
       });
     });
   }
@@ -1045,6 +1333,9 @@
       btn.addEventListener('click', () => setLanguage(btn.getAttribute('data-lang')));
     });
 
+    initPageIntro();
+    initScrollProgress();
+    initSelectionClearOnOutsideClick();
     initNavigationAndScrollSpy();
     initProjectFilter();
     initHorizontalScrollTracks();

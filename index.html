@@ -10,7 +10,7 @@
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/pwa/apple-touch-icon.png">
   <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="src/styles.css?v=8">
+  <link rel="stylesheet" href="src/styles.css?v=16">
 
   <meta property="og:title" content="Lufinn — Nguyễn Hoàng Tùng · Sinh viên năm 3 PTIT">
   <meta property="og:description" content="Phát triển phần mềm thực tế, hệ thống AI ứng dụng và nghiên cứu Vision-Language Models tại DSLAB.">
@@ -18,6 +18,20 @@
   <meta property="og:image" content="assets/pwa/icon-512.png">
 </head>
 <body>
+  <!-- Page Opening Intro Animation -->
+  <div class="page-intro" id="pageIntro" aria-hidden="true">
+    <div class="intro-inner">
+      <div class="intro-logo-wrap">
+        <img src="assets/logo.svg" alt="" class="intro-logo">
+      </div>
+      <div class="intro-brand">Lufinn</div>
+      <div class="intro-bar"><span class="intro-bar-fill"></span></div>
+    </div>
+  </div>
+
+  <!-- Top Scroll Progress Indicator -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
   <a href="#mainContent" class="skip-link" data-i18n="skip_to_content">Chuyển tới nội dung chính</a>
 
   <!-- Ambient Background -->
@@ -25,6 +39,15 @@
     <div class="bg-grid"></div>
     <div class="bg-orb bg-orb-mint"></div>
     <div class="bg-orb bg-orb-lilac"></div>
+    <div class="bg-orb bg-orb-pink"></div>
+    <div class="bg-particles">
+      <span class="bg-particle p1"></span>
+      <span class="bg-particle p2"></span>
+      <span class="bg-particle p3"></span>
+      <span class="bg-particle p4"></span>
+      <span class="bg-particle p5"></span>
+      <span class="bg-particle p6"></span>
+    </div>
   </div>
 
   <!-- Header -->
@@ -83,19 +106,21 @@
         <div class="container">
           <div class="hero-grid">
             <div class="hero-copy">
-              <div class="hero-status">
+              <div class="hero-status hero-enter" style="--enter-delay: 0.08s">
                 <span class="status-dot" aria-hidden="true"></span>
                 <span data-i18n="hero_pill">Xin chào · Chào mừng đến với Lufinn</span>
               </div>
 
-              <h1 class="hero-name" data-i18n="hero_name">Nguyễn Hoàng Tùng</h1>
-              <p class="hero-role" data-i18n="hero_role">Sinh viên năm 3 PTIT</p>
+              <h1 class="hero-name hero-enter" style="--enter-delay: 0.16s" data-i18n="hero_name">Nguyễn Hoàng Tùng</h1>
+              <p class="hero-role hero-enter" style="--enter-delay: 0.24s">
+                <span id="heroRoleType" data-i18n="hero_role">Sinh viên năm 3 PTIT</span><span class="type-cursor" aria-hidden="true"></span>
+              </p>
 
-              <p class="hero-tagline" data-i18n="hero_tagline">
+              <p class="hero-tagline hero-enter" style="--enter-delay: 0.32s" data-i18n="hero_tagline">
                 Phần mềm thực tế, AI ứng dụng và nghiên cứu Vision-Language Models.
               </p>
 
-              <div class="hero-actions">
+              <div class="hero-actions hero-enter" style="--enter-delay: 0.4s">
                 <a href="#projects" class="btn btn-primary" data-scroll-target="projects">
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
                   <span data-i18n="hero_cta_projects">Xem dự án</span>
@@ -107,7 +132,7 @@
               </div>
             </div>
 
-            <div class="hero-portrait-wrap">
+            <div class="hero-portrait-wrap hero-enter-scale" style="--enter-delay: 0.2s">
               <div class="portrait-frame">
                 <img src="assets/avatar.png" alt="Nguyễn Hoàng Tùng (Lufinn)" class="portrait-img" width="400" height="485">
                 <div class="portrait-tag">
@@ -130,14 +155,14 @@
             <h2 class="section-title" data-i18n="about_title">Giới thiệu</h2>
           </div>
 
-          <div class="about-top-grid reveal">
-            <div class="card about-bio-card">
-              <p data-i18n="about_bio_p1">
+          <div class="about-top-grid">
+            <div class="card about-bio-card reveal" style="--reveal-delay: 0ms">
+              <p class="type-on-reveal" data-type-speed="16" data-i18n="about_bio_p1">
                 Sinh viên CNTT tại PTIT Hà Nội, nền tảng vững về <strong>DSA C/C++</strong>. Xây dựng phần mềm Desktop/Web đầu cuối, hệ thống <strong>AI/RAG</strong> và nghiên cứu <strong>Vision-Language Models</strong> tại DSLAB.
               </p>
             </div>
 
-            <div class="card">
+            <div class="card reveal" style="--reveal-delay: 90ms">
               <div class="about-meta-list">
                 <div class="meta-row">
                   <span class="meta-label" data-i18n="meta_edu_label">Học vấn</span>
@@ -155,8 +180,8 @@
             </div>
           </div>
 
-          <div class="focus-grid reveal">
-            <article class="card focus-card">
+          <div class="focus-grid">
+            <article class="card focus-card reveal" style="--reveal-delay: 0ms">
               <div class="focus-card-head">
                 <div class="focus-icon mint" aria-hidden="true">
                   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 0-4 4v2H6a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h2v2a4 4 0 0 0 8 0v-2h2a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2h-2V6a4 4 0 0 0-4-4z"/><circle cx="9.5" cy="12" r="1"/><circle cx="14.5" cy="12" r="1"/></svg>
@@ -172,7 +197,7 @@
               </ul>
             </article>
 
-            <article class="card focus-card lilac-accent">
+            <article class="card focus-card lilac-accent reveal" style="--reveal-delay: 100ms">
               <div class="focus-card-head">
                 <div class="focus-icon lilac" aria-hidden="true">
                   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="14" y1="4" x2="10" y2="20"/></svg>
@@ -221,7 +246,7 @@
           <div class="featured-list scroll-track" id="featuredTrack">
 
             <!-- Featured 1: CA-PTA (DSLAB Scientific Research) -->
-            <article class="card project-featured-card reveal" data-category="ai">
+            <article class="card project-featured-card reveal" style="--reveal-delay: 0ms" data-category="ai">
               <div class="project-media contain-media contain-research">
                 <img src="assets/screenshots/capta-benchmark.png" alt="CA-PTA v2/v3 benchmark across Classic and Stress streams" class="project-shot" loading="lazy">
               </div>
@@ -234,7 +259,7 @@
                   <h3 class="project-title">CA-PTA — Vision-Language Test-Time Adaptation</h3>
 
                   <div class="project-highlight-bar">
-                    <span data-i18n="p_capta_metric">Backprop-free Online TTA · CLIP &amp; SigLIP · Classic &amp; Stress Streams</span>
+                    <span class="type-on-reveal" data-type-speed="22" data-i18n="p_capta_metric">Backprop-free Online TTA · CLIP &amp; SigLIP · Classic &amp; Stress Streams</span>
                   </div>
 
                   <p class="project-summary" data-i18n="p_capta_desc">
@@ -260,7 +285,7 @@
             </article>
 
             <!-- Featured 2: NeoRAG-Cup-2026 -->
-            <article class="card project-featured-card reveal" data-category="ai">
+            <article class="card project-featured-card reveal" style="--reveal-delay: 95ms" data-category="ai">
               <div class="project-media contain-media">
                 <img src="assets/screenshots/neorag-banner.png" alt="NeoRAG Cup 2026 — ProPTIT S2B" class="project-shot" loading="lazy">
               </div>
@@ -304,7 +329,7 @@
             </article>
 
             <!-- Featured 3: ZCL Teleport -->
-            <article class="card project-featured-card reveal" data-category="software">
+            <article class="card project-featured-card reveal" style="--reveal-delay: 190ms" data-category="software">
               <div class="project-media">
                 <img class="project-shot lang-screenshot" data-shot="discovery" src="assets/screenshots/tim-may-moi.png" alt="ZCL Teleport interface" loading="lazy">
               </div>
@@ -343,7 +368,7 @@
             </article>
 
             <!-- Featured 4: Gnivol -->
-            <article class="card project-featured-card reveal" data-category="game">
+            <article class="card project-featured-card reveal" style="--reveal-delay: 285ms" data-category="game">
               <div class="project-media">
                 <img src="assets/screenshots/gnivol-ingame.jpg" alt="Gnivol — Reverse Loving Java LibGDX gameplay" class="project-shot" loading="lazy">
               </div>
@@ -382,7 +407,7 @@
             </article>
 
             <!-- Featured 5: ZCL Mind -->
-            <article class="card project-featured-card reveal" data-category="ai">
+            <article class="card project-featured-card reveal" style="--reveal-delay: 380ms" data-category="ai">
               <div class="project-media">
                 <div class="project-brand-stage pink">
                   <img src="assets/logos/zcl-mind.svg" alt="ZCL Mind" class="brand-stage-logo">
@@ -630,8 +655,8 @@
             <h2 class="section-title" data-i18n="skills_title">Kỹ năng</h2>
           </div>
 
-          <div class="skills-grid reveal">
-            <div class="card skill-card">
+          <div class="skills-grid">
+            <div class="card skill-card reveal" style="--reveal-delay: 0ms">
               <div class="skill-card-head">
                 <div class="focus-icon mint" aria-hidden="true">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
@@ -647,7 +672,7 @@
               </div>
             </div>
 
-            <div class="card skill-card">
+            <div class="card skill-card reveal" style="--reveal-delay: 110ms">
               <div class="skill-card-head">
                 <div class="focus-icon pink" aria-hidden="true">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v4"/><path d="M12 18v4"/><path d="m4.93 4.93 2.83 2.83"/><path d="m16.24 16.24 2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/><path d="m4.93 19.07 2.83-2.83"/><path d="m16.24 7.76 2.83-2.83"/></svg>
@@ -663,7 +688,7 @@
               </div>
             </div>
 
-            <div class="card skill-card">
+            <div class="card skill-card reveal" style="--reveal-delay: 220ms">
               <div class="skill-card-head">
                 <div class="focus-icon lilac" aria-hidden="true">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
@@ -679,7 +704,7 @@
               </div>
             </div>
 
-            <div class="card skill-card">
+            <div class="card skill-card reveal" style="--reveal-delay: 330ms">
               <div class="skill-card-head">
                 <div class="focus-icon blue" aria-hidden="true">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
@@ -705,8 +730,8 @@
             <h2 class="section-title" data-i18n="contact_title">Liên hệ</h2>
           </div>
 
-          <div class="contact-grid reveal">
-            <div>
+          <div class="contact-grid">
+            <div class="reveal" style="--reveal-delay: 0ms">
               <div class="contact-channels">
                 <div class="channel-card">
                   <a href="mailto:hoangtungcnh@gmail.com" class="channel-main">
@@ -749,7 +774,7 @@
               </div>
             </div>
 
-            <div class="card">
+            <div class="card reveal" style="--reveal-delay: 100ms">
               <form class="contact-form" id="contactForm" novalidate>
                 <div class="form-row-2">
                   <div class="form-field">
@@ -1036,7 +1061,7 @@
   <!-- Footer -->
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-bar">
+      <div class="footer-bar reveal" style="--reveal-delay: 0ms">
         <a href="#home" class="brand" id="footerBrandLink">
           <img src="assets/logo.svg" alt="Lufinn" class="brand-logo">
           <span>Lufinn</span>
@@ -1049,8 +1074,8 @@
         </div>
       </div>
 
-      <div class="footer-bottom">
-        <span>&copy; 2026 Lufinn · Nguyễn Hoàng Tùng (@tungkernel)</span>
+      <div class="footer-bottom reveal" style="--reveal-delay: 120ms">
+        <span class="type-on-reveal" data-type-speed="24">&copy; 2026 Lufinn · Nguyễn Hoàng Tùng (@tungkernel)</span>
       </div>
     </div>
   </footer>
@@ -1083,6 +1108,6 @@
     <span id="toastText"></span>
   </div>
 
-  <script src="src/app.js?v=13"></script>
+  <script src="src/app.js?v=20"></script>
 </body>
 </html>
